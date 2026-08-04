@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Undangan Pernikahan Jhon & Jane</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        m: {
+                            50: '#FFF5F5', 100: '#FFE0E0', 200: '#FFB6C1', 300: '#FF8A80',
+                            400: '#E8575A', 500: '#C41E3A', 600: '#8B1A2B', 700: '#6B1422',
+                            800: '#4A0E1C', 900: '#2D0A12',
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['Playfair Display', 'serif'],
+                        display: ['Cormorant Garamond', 'serif'],
+                        script: ['Great Vibes', 'cursive'],
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        * { scrollbar-width: thin; scrollbar-color: #8B1A2B #FFF5F5; }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #FFF5F5; }
+        ::-webkit-scrollbar-thumb { background: #8B1A2B; border-radius: 3px; }
+        html { scroll-behavior: smooth; }
+        body { overflow-x: hidden; }
+
+        .fade-up { opacity: 0; transform: translateY(40px); transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+        .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+        @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+        @keyframes pulse-soft { 0%,100%{opacity:0.6} 50%{opacity:1} }
+        @keyframes fadeIn { 0%{opacity:0} 100%{opacity:1} }
+        @keyframes coverExit { 0%{transform:translateY(0);opacity:1} 100%{transform:translateY(-100%);opacity:0} }
+        @keyframes slideUp { 0%{transform:translateY(20px);opacity:0} 100%{transform:translateY(0);opacity:1} }
+
+        .float-anim { animation: float 3s ease-in-out infinite; }
+        .pulse-soft { animation: pulse-soft 2s ease-in-out infinite; }
+        .cover-exit { animation: coverExit 1s cubic-bezier(0.76, 0, 0.24, 1) forwards; }
+
+        .spider-lily-bg {
+            background-image: radial-gradient(ellipse at 20% 50%, rgba(139,26,43,0.08) 0%, transparent 50%),
+                              radial-gradient(ellipse at 80% 50%, rgba(196,30,58,0.06) 0%, transparent 50%);
+        }
+
+        .ornament-line {
+            width: 60px; height: 1px;
+            background: linear-gradient(to right, transparent, #C41E3A, transparent);
+        }
+
+        .card-shadow { box-shadow: 0 4px 30px rgba(139,26,43,0.08); }
+
+        .gallery-item { overflow: hidden; border-radius: 12px; }
+        .gallery-item img { transition: transform 0.5s ease; }
+        .gallery-item:hover img { transform: scale(1.08); }
+
+        .countdown-box {
+            background: rgba(255,255,255,0.08); backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.12); border-radius: 12px;
+            padding: 12px 16px; min-width: 70px; text-align: center;
+        }
+
+        .wa-card {
+            background: white; border: 1px solid rgba(139,26,43,0.1);
+            border-radius: 20px; padding: 32px 24px; transition: all 0.4s ease;
+            position: relative; overflow: hidden;
+        }
+        .wa-card::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+            background: linear-gradient(to right, #25D366, #128C7E); opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .wa-card:hover { border-color: rgba(37,211,102,0.3); transform: translateY(-4px); box-shadow: 0 12px 40px rgba(37,211,102,0.12); }
+        .wa-card:hover::before { opacity: 1; }
+
+        .wa-btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+            background: #25D366; color: white; padding: 14px 28px; border-radius: 14px;
+            font-size: 14px; font-weight: 500; transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(37,211,102,0.3);
+        }
+        .wa-btn:hover { background: #128C7E; transform: scale(1.03); box-shadow: 0 6px 20px rgba(37,211,102,0.4); }
+
+        .toast {
+            position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%) translateY(100px);
+            background: #25D366; color: white; padding: 12px 24px; border-radius: 12px;
+            font-size: 14px; z-index: 1000; transition: transform 0.4s ease;
+            box-shadow: 0 10px 30px rgba(37,211,102,0.3);
+        }
+        .toast.show { transform: translateX(-50%) translateY(0); }
+
+        input:focus, textarea:focus {
+            outline: none; border-color: #C41E3A !important;
+            box-shadow: 0 0 0 3px rgba(196,30,58,0.1);
+        }
+    </style>
+</head>
+<body class="bg-m-50 text-m-900 font-sans">
+
+    <!-- ==================== COVER ==================== -->
+    <div id="cover" class="fixed inset-0 z-50 flex items-center justify-center" style="background: linear-gradient(135deg, #2D0A12 0%, #4A0E1C 40%, #6B1422 70%, #2D0A12 100%);">
+        <div class="absolute inset-0 overflow-hidden">
+            <div class="absolute top-0 left-0 w-full h-full opacity-10" style="background: radial-gradient(circle at 30% 20%, #C41E3A 0%, transparent 40%), radial-gradient(circle at 70% 80%, #8B1A2B 0%, transparent 40%);"></div>
+        </div>
+
+        <!-- Spider Lily SVG - Top Left -->
+        <svg class="absolute top-0 left-0 w-48 md:w-72 opacity-30" viewBox="0 0 300 400" fill="none">
+            <g transform="translate(150,200) rotate(-15)">
+                <path d="M0,0 C-8,-30 -35,-70 -30,-110 C-25,-80 -10,-35 0,0" fill="#C41E3A" opacity="0.7"/>
+                <path d="M0,0 C8,-30 35,-70 30,-110 C25,-80 10,-35 0,0" fill="#C41E3A" opacity="0.7"/>
+                <path d="M0,0 C-20,-25 -55,-50 -75,-85 C-50,-60 -18,-25 0,0" fill="#DC143C" opacity="0.6"/>
+                <path d="M0,0 C20,-25 55,-50 75,-85 C50,-60 18,-25 0,0" fill="#DC143C" opacity="0.6"/>
+                <path d="M0,0 C-12,-32 -28,-75 -20,-115 C-15,-82 -6,-35 0,0" fill="#E8575A" opacity="0.5"/>
+                <path d="M0,0 C12,-32 28,-75 20,-115 C15,-82 6,-35 0,0" fill="#E8575A" opacity="0.5"/>
+                <line x1="0" y1="0" x2="-18" y2="-120" stroke="#FF8A80" stroke-width="1" opacity="0.6"/>
+                <line x1="0" y1="0" x2="18" y2="-120" stroke="#FF8A80" stroke-width="1" opacity="0.6"/>
+                <line x1="0" y1="0" x2="-8" y2="-128" stroke="#FF8A80" stroke-width="1" opacity="0.6"/>
+                <line x1="0" y1="0" x2="8" y2="-128" stroke="#FF8A80" stroke-width="1" opacity="0.6"/>
+                <line x1="0" y1="0" x2="0" y2="-132" stroke="#FF8A80" stroke-width="1" opacity="0.6"/>
+                <line x1="0" y1="0" x2="-28" y2="-112" stroke="#FF8A80" stroke-width="1" opacity="0.6"/>
+                <line x1="0" y1="0" x2="28" y2="-112" stroke="#FF8A80" stroke-width="1" opacity="0.6"/>
+                <circle cx="-18" cy="-122" r="2.5" fill="#FFB6C1" opacity="0.8"/>
+                <circle cx="18" cy="-122" r="2.5" fill="#FFB6C1" opacity="0.8"/>
+                <circle cx="-8" cy="-130" r="2.5" fill="#FF8A80" opacity="0.8"/>
+                <circle cx="8" cy="-130" r="2.5" fill="#FF8A80" opacity="0.8"/>
+                <circle cx="0" cy="-134" r="2.5" fill="#FFB6C1" opacity="0.8"/>
+                <circle cx="-28" cy="-114" r="2.5" fill="#FF8A80" opacity="0.8"/>
+                <circle cx="28" cy="-114" r="2.5" fill="#FF8A80" opacity="0.8"/>
+            </g>
+            <path d="M80,200 C78,250 82,310 85,380" stroke="#4A0E1C" stroke-width="2" fill="none" opacity="0.4"/>
+            <path d="M130,180 C128,220 132,280 135,380" stroke="#4A0E1C" stroke-width="1.5" fill="none" opacity="0.3"/>
+        </svg>
+
+        <!-- Spider Lily SVG - Bottom Right -->
+        <svg class="absolute bottom-0 right-0 w-48 md:w-72 opacity-30" viewBox="0 0 300 400" fill="none" style="transform: rotate(180deg);">
+            <g transform="translate(150,200) rotate(-10)">
+                <path d="M0,0 C-8,-30 -35,-70 -30,-110 C-25,-80 -10,-35 0,0" fill="#C41E3A" opacity="0.7"/>
+                <path d="M0,0 C8,-30 35,-70 30,-110 C25,-80 10,-35 0,0" fill="#C41E3A" opacity="0.7"/>
+                <path d="M0,0 C-20,-25 -55,-50 -75,-85 C-50,-60 -18,-25 0,0" fill="#DC143C" opacity="0.6"/>
+                <path d="M0,0 C20,-25 55,-50 75,-85 C50,-60 18,-25 0,0" fill="#DC143C" opacity="0.6"/>
+                <path d="M0,0 C-12,-32 -28,-75 -20,-115 C-15,-82 -6,-35 0,0" fill="#E8575A" opacity="0.5"/>
+                <path d="M0,0 C12,-32 28,-75 20,-115 C15,-82 6,-35 0,0" fill="#E8575A" opacity="0.5"/>
+                <line x1="0" y1="0" x2="-18" y2="-120" stroke="#FF8A80" stroke-width="1" opacity="0.6"/>
+                <line x1="0" y1="0" x2="18" y2="-120" stroke="#FF8A80" stroke-width="1" opacity="0.6"/>
+                <line x1="0" y1="0" x2="-8" y2="-128" stroke="#FF8A80" stroke-width="1" opacity="0.6"/>
+                <line x1="0" y1="0" x2="8" y2="-128" stroke="#FF8A80" stroke-width="1" opacity="0.6"/>
+                <line x1="0" y1="0" x2="0" y2="-132" stroke="#FF8A80" stroke-width="1" opacity="0.6"/>
+                <circle cx="-18" cy="-122" r="2.5" fill="#FFB6C1" opacity="0.8"/>
+                <circle cx="18" cy="-122" r="2.5" fill="#FFB6C1" opacity="0.8"/>
+                <circle cx="-8" cy="-130" r="2.5" fill="#FF8A80" opacity="0.8"/>
+                <circle cx="8" cy="-130" r="2.5" fill="#FF8A80" opacity="0.8"/>
+                <circle cx="0" cy="-134" r="2.5" fill="#FFB6C1" opacity="0.8"/>
+            </g>
+            <path d="M80,200 C78,250 82,310 85,380" stroke="#4A0E1C" stroke-width="2" fill="none" opacity="0.4"/>
+        </svg>
+
+        <!-- Cover Content -->
+        <div class="relative z-10 text-center px-6" style="animation: fadeIn 1.5s ease forwards;">
+            <p class="text-m-200 tracking-[0.3em] uppercase text-xs md:text-sm font-sans mb-4">The Wedding of</p>
+
+            <!-- Central Spider Lily SVG -->
+            <svg class="mx-auto w-24 h-24 md:w-32 md:h-32 mb-6 float-anim" viewBox="0 0 200 200" fill="none">
+                <g transform="translate(100,110)">
+                    <path d="M0,0 C-6,-22 -28,-55 -24,-88 C-20,-62 -8,-28 0,0" fill="#C41E3A" opacity="0.9"/>
+                    <path d="M0,0 C6,-22 28,-55 24,-88 C20,-62 8,-28 0,0" fill="#C41E3A" opacity="0.9"/>
+                    <path d="M0,0 C-16,-20 -45,-40 -60,-68 C-40,-48 -14,-20 0,0" fill="#DC143C" opacity="0.8"/>
+                    <path d="M0,0 C16,-20 45,-40 60,-68 C40,-48 14,-20 0,0" fill="#DC143C" opacity="0.8"/>
+                    <path d="M0,0 C-10,-25 -22,-60 -16,-92 C-12,-65 -5,-28 0,0" fill="#E8575A" opacity="0.7"/>
+                    <path d="M0,0 C10,-25 22,-60 16,-92 C12,-65 5,-28 0,0" fill="#E8575A" opacity="0.7"/>
+                    <line x1="0" y1="0" x2="-14" y2="-96" stroke="#FF8A80" stroke-width="1.2" opacity="0.7"/>
+                    <line x1="0" y1="0" x2="14" y2="-96" stroke="#FF8A80" stroke-width="1.2" opacity="0.7"/>
+                    <line x1="0" y1="0" x2="-6" y2="-102" stroke="#FF8A80" stroke-width="1.2" opacity="0.7"/>
+                    <line x1="0" y1="0" x2="6" y2="-102" stroke="#FF8A80" stroke-width="1.2" opacity="0.7"/>
+                    <line x1="0" y1="0" x2="0" y2="-105" stroke="#FF8A80" stroke-width="1.2" opacity="0.7"/>
+                    <line x1="0" y1="0" x2="-22" y2="-90" stroke="#FF8A80" stroke-width="1.2" opacity="0.7"/>
+                    <line x1="0" y1="0" x2="22" y2="-90" stroke="#FF8A80" stroke-width="1.2" opacity="0.7"/>
+                    <circle cx="-14" cy="-98" r="2.5" fill="#FFB6C1" opacity="0.9"/>
+                    <circle cx="14" cy="-98" r="2.5" fill="#FFB6C1" opacity="0.9"/>
+                    <circle cx="-6" cy="-104" r="2.5" fill="#FF8A80" opacity="0.9"/>
+                    <circle cx="6" cy="-104" r="2.5" fill="#FF8A80" opacity="0.9"/>
+                    <circle cx="0" cy="-107" r="2.5" fill="#FFB6C1" opacity="0.9"/>
+                    <circle cx="-22" cy="-92" r="2.5" fill="#FF8A80" opacity="0.9"/>
+                    <circle cx="22" cy="-92" r="2.5" fill="#FF8A80" opacity="0.9"/>
+                </g>
+                <path d="M100,110 C98,135 101,165 100,195" stroke="#6B1422" stroke-width="1.5" fill="none" opacity="0.5"/>
+            </svg>
+
+            <h1 class="font-script text-5xl md:text-7xl text-white mb-2">Jhon</h1>
+            <p class="font-display text-2xl md:text-3xl text-m-200 italic mb-2">&amp;</p>
+            <h1 class="font-script text-5xl md:text-7xl text-white mb-6">Jane</h1>
+
+            <div class="ornament-line mx-auto mb-6" style="background: linear-gradient(to right, transparent, #FFB6C1, transparent);"></div>
+
+            <p class="text-m-200 tracking-[0.2em] uppercase text-xs font-sans mb-10">12 . 12 . 2025</p>
+
+            <button id="btnOpen" onclick="openInvitation()" class="group inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 border border-white/20 hover:border-white/40 text-white px-8 py-3.5 rounded-full text-sm tracking-wider uppercase transition-all duration-300 backdrop-blur-sm">
+                <svg class="w-4 h-4 transition-transform group-hover:scale-110" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                Buka Undangan
+            </button>
+
+            <p class="text-m-300/50 text-xs mt-6 font-sans">Kepada Yth. Bapak/Ibu/Saudara/i</p>
+        </div>
+
+        <!-- Particles -->
+        <div class="absolute inset-0 pointer-events-none overflow-hidden">
+            <div class="absolute w-1 h-1 bg-m-300/30 rounded-full pulse-soft" style="top:15%;left:20%;"></div>
+            <div class="absolute w-1.5 h-1.5 bg-m-400/20 rounded-full pulse-soft" style="top:35%;left:75%;animation-delay:0.5s;"></div>
+            <div class="absolute w-1 h-1 bg-m-200/25 rounded-full pulse-soft" style="top:65%;left:15%;animation-delay:1s;"></div>
+            <div class="absolute w-1.5 h-1.5 bg-m-300/20 rounded-full pulse-soft" style="top:80%;left:60%;animation-delay:1.5s;"></div>
+            <div class="absolute w-1 h-1 bg-m-200/30 rounded-full pulse-soft" style="top:25%;left:50%;animation-delay:0.8s;"></div>
+            <div class="absolute w-1 h-1 bg-m-400/20 rounded-full pulse-soft" style="top:55%;left:85%;animation-delay:1.2s;"></div>
+        </div>
+    </div>
+
+    <!-- ==================== AUDIO ==================== -->
+    <audio id="bgMusic" loop preload="auto">
+        <!-- Ganti src di bawah dengan file musik Anda -->
+        <source src="music.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Music Toggle Button -->
+    <button id="musicToggle" onclick="toggleMusic()" class="fixed bottom-6 right-6 z-40 w-12 h-12 bg-m-800/90 hover:bg-m-700 text-white rounded-full flex items-center justify-center shadow-lg transition-all duration-300 backdrop-blur-sm opacity-0 pointer-events-none">
+        <svg id="musicIcon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"/></svg>
+        <svg id="muteIcon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2"/></svg>
+    </button>
+
+    <!-- ==================== MAIN CONTENT ==================== -->
+    <main id="mainContent" class="hidden">
+
+        <!-- ===== HERO ===== -->
+        <section class="relative min-h-screen flex items-center justify-center spider-lily-bg overflow-hidden">
+            <div class="absolute inset-0">
+                <img src="https://picsum.photos/seed/wedding-hero-red/1600/900.jpg" alt="Hero" class="w-full h-full object-cover opacity-10">
+                <div class="absolute inset-0" style="background: linear-gradient(to bottom, rgba(255,245,245,0.5), rgba(255,245,245,0.95), #FFF5F5);"></div>
+            </div>
+
+            <!-- Decorative SVG Top -->
+            <svg class="absolute top-0 left-0 w-full h-32 opacity-10" viewBox="0 0 1440 128" fill="none" preserveAspectRatio="none">
+                <g transform="translate(200,40) scale(0.5)">
+                    <path d="M0,0 C-8,-30 -35,-70 -30,-110 C-25,-80 -10,-35 0,0" fill="#C41E3A"/>
+                    <path d="M0,0 C8,-30 35,-70 30,-110 C25,-80 10,-35 0,0" fill="#C41E3A"/>
+                    <line x1="0" y1="0" x2="-14" y2="-96" stroke="#FF8A80" stroke-width="1.5"/>
+                    <line x1="0" y1="0" x2="14" y2="-96" stroke="#FF8A80" stroke-width="1.5"/>
+                    <line x1="0" y1="0" x2="0" y2="-105" stroke="#FF8A80" stroke-width="1.5"/>
+                    <circle cx="-14" cy="-98" r="3" fill="#FFB6C1"/>
+                    <circle cx="14" cy="-98" r="3" fill="#FFB6C1"/>
+                    <circle cx="0" cy="-107" r="3" fill="#FF8A80"/>
+                </g>
+                <g transform="translate(600,30) scale(0.4)">
+                    <path d="M0,0 C-8,-30 -35,-70 -30,-110 C-25,-80 -10,-35 0,0" fill="#8B1A2B"/>
+                    <path d="M0,0 C8,-30 35,-70 30,-110 C25,-80 10,-35 0,0" fill="#8B1A2B"/>
+                    <line x1="0" y1="0" x2="-14" y2="-96" stroke="#FFB6C1" stroke-width="1.5"/>
+                    <line x1="0" y1="0" x2="14" y2="-96" stroke="#FFB6C1" stroke-width="1.5"/>
+                    <circle cx="-14" cy="-98" r="3" fill="#FF8A80"/>
+                    <circle cx="14" cy="-98" r="3" fill="#FF8A80"/>
+                </g>
+                <g transform="translate(1100,45) scale(0.5)">
+                    <path d="M0,0 C-8,-30 -35,-70 -30,-110 C-25,-80 -10,-35 0,0" fill="#C41E3A"/>
+                    <path d="M0,0 C8,-30 35,-70 30,-110 C25,-80 10,-35 0,0" fill="#C41E3A"/>
+                    <line x1="0" y1="0" x2="-14" y2="-96" stroke="#FF8A80" stroke-width="1.5"/>
+                    <line x1="0" y1="0" x2="14" y2="-96" stroke="#FF8A80" stroke-width="1.5"/>
+                    <circle cx="-14" cy="-98" r="3" fill="#FFB6C1"/>
+                    <circle cx="14" cy="-98" r="3" fill="#FFB6C1"/>
+                </g>
+            </svg>
+
+            <div class="relative z-10 text-center px-6 py-20">
+                <p class="fade-up text-m-500 tracking-[0.3em] uppercase text-xs font-sans mb-6">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</p>
+                <div class="fade-up ornament-line mx-auto mb-8"></div>
+                <p class="fade-up text-m-600 font-display text-lg md:text-xl italic mb-2">The Wedding of</p>
+                <h1 class="fade-up font-script text-6xl md:text-8xl lg:text-9xl text-m-800 mb-2 leading-tight">Jhon</h1>
+                <p class="fade-up font-display text-3xl md:text-4xl text-m-500 italic mb-2">&amp;</p>
+                <h1 class="fade-up font-script text-6xl md:text-8xl lg:text-9xl text-m-800 mb-8 leading-tight">Jane</h1>
+                <div class="fade-up ornament-line mx-auto mb-8"></div>
+                <p class="fade-up text-m-600 font-display text-xl md:text-2xl tracking-wide">Jumat, 12 Desember 2025</p>
+            </div>
+
+            <!-- Scroll indicator -->
+            <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-60">
+                <p class="text-m-500 text-xs tracking-widest uppercase">Scroll</p>
+                <div class="w-px h-8 bg-gradient-to-b from-m-400 to-transparent"></div>
+            </div>
+        </section>
+
+        <!-- ===== BISMILLAH & VERSE ===== -->
+        <section class="py-20 md:py-28 px-6" style="background: linear-gradient(to bottom, #FFF5F5, #FFE8E8);">
+            <div class="max-w-2xl mx-auto text-center">
+                <div class="fade-up">
+                    <p class="font-serif text-2xl md:text-3xl text-m-700 mb-6 leading-relaxed" style="direction: rtl;">
+                        بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ
+                    </p>
+                    <div class="ornament-line mx-auto mb-8"></div>
+                </div>
+                <div class="fade-up">
+                    <p class="font-display text-lg md:text-xl text-m-700 leading-relaxed italic mb-6">
+                        "Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu pasangan hidup dari jenismu sendiri, supaya kamu merasa tenteram kepadanya, dan dijadikan-Nya di antaramu rasa kasih dan sayang."
+                    </p>
+                    <p class="text-m-500 text-sm tracking-wider uppercase font-sans">— QS. Ar-Rum: 21 —</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== COUPLE ===== -->
+        <section class="py-20 md:py-28 px-6 bg-white">
+            <div class="max-w-4xl mx-auto">
+                <div class="text-center mb-16 fade-up">
+                    <p class="text-m-400 tracking-[0.3em] uppercase text-xs font-sans mb-3">Mempelai</p>
+                    <h2 class="font-serif text-3xl md:text-4xl text-m-800">Insya Allah</h2>
+                    <div class="ornament-line mx-auto mt-4"></div>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-12 md:gap-16 items-center">
+                    <!-- Groom -->
+                    <div class="text-center fade-up">
+                        <div class="w-48 h-48 md:w-56 md:h-56 mx-auto mb-6 rounded-full overflow-hidden border-4 border-m-100 card-shadow">
+                            <img src="https://img.magnific.com/vektor-premium/ilustrasi-desain-karakter-pernikahan-untuk-mempelai-pria_234169-4337.jpg?semt=ais_hybrid&w=740&q=80" alt="Jhon" class="w-full h-full object-cover">
+                        </div>
+                        <h3 class="font-script text-4xl md:text-5xl text-m-800 mb-2">Jhon</h3>
+                        <p class="font-display text-lg text-m-500 italic mb-3">Jhon Doe</p>
+                        <div class="ornament-line mx-auto mb-3"></div>
+                        <p class="text-m-600 text-sm font-sans leading-relaxed">
+                            Putra kedua dari<br>
+                            <span class="font-medium text-m-800">Bapak Doe & Ibu Doe</span>
+                        </p>
+                    </div>
+
+                    <!-- Bride -->
+                    <div class="text-center fade-up">
+                        <div class="w-48 h-48 md:w-56 md:h-56 mx-auto mb-6 rounded-full overflow-hidden border-4 border-m-100 card-shadow">
+                            <img src="https://img.freepik.com/vektor-premium/ilustrasi-desain-karakter-pengantin-wanita_234169-4253.jpg" alt="Jane" class="w-full h-full object-cover">
+                        </div>
+                        <h3 class="font-script text-4xl md:text-5xl text-m-800 mb-2">Jane</h3>
+                        <p class="font-display text-lg text-m-500 italic mb-3">Jane Smith</p>
+                        <div class="ornament-line mx-auto mb-3"></div>
+                        <p class="text-m-600 text-sm font-sans leading-relaxed">
+                            Putri pertama dari<br>
+                            <span class="font-medium text-m-800">Bapak Smith & Ibu Smith</span>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Ampersand -->
+                <div class="text-center -mt-6 md:-mt-8 fade-up">
+                    <span class="font-script text-5xl text-m-300">&</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== GALLERY / MOMENTS ===== -->
+        <section class="py-20 md:py-28 px-6 spider-lily-bg" style="background-color: #FFF5F5;">
+            <div class="max-w-5xl mx-auto">
+                <div class="text-center mb-16 fade-up">
+                    <p class="text-m-400 tracking-[0.3em] uppercase text-xs font-sans mb-3">Galeri</p>
+                    <h2 class="font-serif text-3xl md:text-4xl text-m-800">Momen Berharga</h2>
+                    <div class="ornament-line mx-auto mt-4"></div>
+                </div>
+
+                <div class="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-4">
+                    <div class="gallery-item fade-up  cursor-pointer" onclick="openLightbox(this)">
+                        <img src="https://www.shutterstock.com/image-vector/man-proposing-woman-engagement-ring-260nw-2726482167.jpg" alt="Moment 1" class="w-full h-full object-cover">
+                    </div>
+                    <div class="gallery-item fade-up cursor-pointer" onclick="openLightbox(this)">
+                        <img src="https://img.magnific.com/vektor-gratis/pasangan-muda-bahagia-berkencan-di-restoran-pada-hari-valentine_778687-3951.jpg?semt=ais_hybrid&w=740&q=80" alt="Moment 2" class="w-full h-full object-cover">
+                    </div>
+                    <div class="gallery-item fade-up cursor-pointer" onclick="openLightbox(this)">
+                        <img src="https://img.magnific.com/vektor-gratis/ilustrasi-malam-musim-panas-datar-dengan-pasangan-di-pantai_23-2149421197.jpg?semt=ais_hybrid&w=740&q=80" alt="Moment 3" class="w-full h-full object-cover">
+                    </div>
+                    <div class="gallery-item fade-up cursor-pointer" onclick="openLightbox(this)">
+                        <img src="https://img.freepik.com/vektor-premium/isometrik-pasangan-yang-saling-mencintai-di-bioskop_1284-39824.jpg" alt="Moment 4" class="w-full h-full object-cover">
+                    </div>
+                    <div class="gallery-item fade-up cursor-pointer" onclick="openLightbox(this)">
+                        <img src="https://img.freepik.com/vektor-premium/pasangan-muda-yang-jatuh-cinta-berpelukan-dengan-hati_40453-15843.jpg" alt="Moment 5" class="w-full h-full object-cover">
+                    </div>
+                     <div class="gallery-item fade-up cursor-pointer" onclick="openLightbox(this)">
+                        <img src="https://st3.depositphotos.com/2895903/36276/v/1600/depositphotos_362764624-stock-illustration-young-family-couple-sitting-on.jpg" alt="Moment 6" class="w-full h-full object-cover">
+                     </div>
+                    <div class="gallery-item fade-up col-span-2 md:col-span-1 cursor-pointer" onclick="openLightbox(this)">
+                        <img src="https://img.freepik.com/vektor-gratis/ilustrasi-teman-digambar-tangan_23-2150042412.jpg?semt=ais_incoming&w=740&q=80" alt="Moment 6" class="w-full h-48 md:h-full object-cover">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== EVENT DETAILS ===== -->
+        <section class="py-20 md:py-28 px-6 relative overflow-hidden" style="background: linear-gradient(135deg, #2D0A12 0%, #4A0E1C 50%, #6B1422 100%);">
+            <div class="absolute inset-0 opacity-5">
+                <div class="absolute top-10 left-10 w-64 h-64 border border-white/10 rounded-full"></div>
+                <div class="absolute bottom-10 right-10 w-96 h-96 border border-white/10 rounded-full"></div>
+            </div>
+
+            <div class="max-w-4xl mx-auto relative z-10">
+                <div class="text-center mb-16 fade-up">
+                    <p class="text-m-300 tracking-[0.3em] uppercase text-xs font-sans mb-3">Waktu & Tempat</p>
+                    <h2 class="font-serif text-3xl md:text-4xl text-white">Detail Acara</h2>
+                    <div class="ornament-line mx-auto mt-4" style="background: linear-gradient(to right, transparent, #FFB6C1, transparent);"></div>
+                </div>
+
+                <!-- Countdown -->
+                <div class="flex justify-center gap-3 md:gap-4 mb-16 fade-up">
+                    <div class="countdown-box">
+                        <p id="countDays" class="text-2xl md:text-3xl font-serif text-white">00</p>
+                        <p class="text-m-200 text-xs uppercase tracking-wider mt-1">Hari</p>
+                    </div>
+                    <div class="countdown-box">
+                        <p id="countHours" class="text-2xl md:text-3xl font-serif text-white">00</p>
+                        <p class="text-m-200 text-xs uppercase tracking-wider mt-1">Jam</p>
+                    </div>
+                    <div class="countdown-box">
+                        <p id="countMinutes" class="text-2xl md:text-3xl font-serif text-white">00</p>
+                        <p class="text-m-200 text-xs uppercase tracking-wider mt-1">Menit</p>
+                    </div>
+                    <div class="countdown-box">
+                        <p id="countSeconds" class="text-2xl md:text-3xl font-serif text-white">00</p>
+                        <p class="text-m-200 text-xs uppercase tracking-wider mt-1">Detik</p>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-8">
+                    <!-- Akad -->
+                    <div class="fade-up bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-8 text-center">
+                        <div class="w-14 h-14 mx-auto mb-4 rounded-full bg-white/10 flex items-center justify-center">
+                            <svg class="w-6 h-6 text-m-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        </div>
+                        <h3 class="font-serif text-2xl text-white mb-2">Akad Nikah</h3>
+                        <div class="ornament-line mx-auto mb-4" style="background: linear-gradient(to right, transparent, #FF8A80, transparent);"></div>
+                        <p class="text-m-200 font-display text-lg mb-1">Jumat, 12 Desember 2025</p>
+                        <p class="text-m-300 text-sm mb-4">Pukul 08.00 - 10.00 WIB</p>
+                        <p class="text-white font-medium text-sm mb-1">Masjid Agung Al-Ikhlas</p>
+                        <p class="text-m-300 text-xs">Jl. Kebahagiaan No. 12, Jakarta Selatan</p>
+                    </div>
+
+                    <!-- Resepsi -->
+                    <div class="fade-up bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-8 text-center">
+                        <div class="w-14 h-14 mx-auto mb-4 rounded-full bg-white/10 flex items-center justify-center">
+                            <svg class="w-6 h-6 text-m-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
+                        </div>
+                        <h3 class="font-serif text-2xl text-white mb-2">Resepsi</h3>
+                        <div class="ornament-line mx-auto mb-4" style="background: linear-gradient(to right, transparent, #FF8A80, transparent);"></div>
+                        <p class="text-m-200 font-display text-lg mb-1">Jumat, 12 Desember 2025</p>
+                        <p class="text-m-300 text-sm mb-4">Pukul 11.00 - 14.00 WIB</p>
+                        <p class="text-white font-medium text-sm mb-1">Balai Kartini Jakarta</p>
+                        <p class="text-m-300 text-xs">Jl. Kebahagiaan No. 12, Jakarta Selatan</p>
+                    </div>
+                </div>
+
+                <!-- Map -->
+                <div class="mt-10 fade-up">
+                    <div class="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl overflow-hidden">
+                        <iframe
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.0!2d106.82!3d-6.26!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNsKwMTUnMzYuMCJTIDEwNsKwNDknMTIuMCJF!5e0!3m2!1sid!2sid!4v1!5m2!1sid!2sid"
+                            width="100%" height="300" style="border:0; filter: grayscale(30%) invert(92%) hue-rotate(180deg);" allowfullscreen="" loading="lazy">
+                        </iframe>
+                        <div class="p-4 text-center">
+                            <a href="https://maps.google.com/?q=-6.26,106.82" target="_blank" class="inline-flex items-center gap-2 text-m-200 hover:text-white text-sm transition-colors">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                                Buka di Google Maps
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== WHATSAPP UCAPAN ===== -->
+        <section class="py-20 md:py-28 px-6 bg-white relative overflow-hidden">
+            <!-- Decorative background -->
+            <div class="absolute top-0 right-0 w-72 h-72 bg-green-50/50 rounded-full -translate-y-1/2 translate-x-1/2 blur-3xl"></div>
+            <div class="absolute bottom-0 left-0 w-72 h-72 bg-m-50/50 rounded-full translate-y-1/2 -translate-x-1/2 blur-3xl"></div>
+
+            <div class="max-w-3xl mx-auto relative z-10">
+                <div class="text-center mb-12 fade-up">
+                    <p class="text-m-400 tracking-[0.3em] uppercase text-xs font-sans mb-3">Kirim Ucapan</p>
+                    <h2 class="font-serif text-3xl md:text-4xl text-m-800 mb-3">Via WhatsApp</h2>
+                    <div class="ornament-line mx-auto mb-6"></div>
+                    <p class="text-m-600 text-sm md:text-base font-sans leading-relaxed max-w-md mx-auto">
+                        Sampaikan ucapan, doa, dan konfirmasi kehadiran Anda langsung melalui WhatsApp kepada mempelai
+                    </p>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-6 md:gap-8">
+                    <!-- Jhon WhatsApp -->
+                    <div class="wa-card fade-up text-center">
+                        <!-- Avatar -->
+                        <div class="w-20 h-20 mx-auto mb-5 rounded-full overflow-hidden border-3 border-m-100 card-shadow">
+                            <img src="https://img.magnific.com/vektor-premium/ilustrasi-desain-karakter-pernikahan-untuk-mempelai-pria_234169-4337.jpg?semt=ais_hybrid&w=740&q=80" alt="Jhon" class="w-full h-full object-cover">
+                        </div>
+                        <h3 class="font-script text-3xl text-m-800 mb-1">Jhon</h3>
+                        <p class="text-m-500 text-sm font-display italic mb-1">Mempelai Pria</p>
+                        <p class="text-m-400 text-xs font-sans mb-6">+62 812-3456-7890</p>
+
+                        <a href="https://wa.me/6281234567890?text=Halo%20Jhon!%20Selamat%20atas%20pernikahanmu%20ya!%20Semoga%20menjadi%20keluarga%20sakinah%20mawaddah%20warahmah%20%E2%9D%A4%EF%B8%8F%0A%0AKonfirmasi%20kehadiran%3A%20%0AUcapan%3A%20" target="_blank" rel="noopener noreferrer" class="wa-btn w-full">
+                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.05-.66.149-.19.198-.22.522-.018.77.202.247.878.947 1.068 1.144.19.198.38.22.545.048.166-.177.784-.861 1.098-1.165.09-.088.198-.173.286-.183.087-.01.204-.012.29.006.088.018.394.177.564.378l.001.002c.17.201.448.542.564.678.116.136.276.28.416.326.14.046.297-.025.414-.167.117-.141.433-.573.67-.874l.005-.006c.238-.301.467-.63.534-.752.067-.122.08-.267.018-.426-.062-.16-.363-.553-.66-.702zM12.017 0C5.386 0 0 5.387 0 12.017c0 2.11.549 4.09 1.51 5.816L.087 23.496a.496.496 0 00.587.587l5.663-1.423A11.926 11.926 0 0012.017 24C18.627 24 24 18.627 24 12.017 24 5.386 18.627 0 12.017 0zm0 22c-1.89 0-3.676-.5-5.236-1.39l-.375-.216-3.33.837.89-3.24-.24-.398A9.956 9.956 0 012 12.017C2 6.487 6.487 2 12.017 2 17.527 2 22 6.487 22 12.017c0 5.51-4.473 9.983-9.983 9.983z"/></svg>
+                            Chat Jhon
+                        </a>
+
+                        <p class="text-m-400/60 text-[11px] mt-4 font-sans leading-relaxed">
+                            Klik untuk membuka WhatsApp dan kirim ucapan langsung
+                        </p>
+                    </div>
+
+                    <!-- Jane WhatsApp -->
+                    <div class="wa-card fade-up text-center">
+                        <!-- Avatar -->
+                        <div class="w-20 h-20 mx-auto mb-5 rounded-full overflow-hidden border-3 border-m-100 card-shadow">
+                            <img src="https://img.freepik.com/vektor-premium/ilustrasi-desain-karakter-pengantin-wanita_234169-4253.jpg" alt="Jane" class="w-full h-full object-cover">
+                        </div>
+                        <h3 class="font-script text-3xl text-m-800 mb-1">Jane</h3>
+                        <p class="text-m-500 text-sm font-display italic mb-1">Mempelai Wanita</p>
+                        <p class="text-m-400 text-xs font-sans mb-6">+62 813-9876-5432</p>
+
+                        <a href="https://wa.me/6281398765432?text=Halo%20Jane!%20Selamat%20atas%20pernikahanmu%20ya!%20Semoga%20menjadi%20keluarga%20sakinah%20mawaddah%20warahmah%20%E2%9D%A4%EF%B8%8F%0A%0AKonfirmasi%20kehadiran%3A%20%0AUcapan%3A%20" target="_blank" rel="noopener noreferrer" class="wa-btn w-full">
+                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.05-.66.149-.19.198-.22.522-.018.77.202.247.878.947 1.068 1.144.19.198.38.22.545.048.166-.177.784-.861 1.098-1.165.09-.088.198-.173.286-.183.087-.01.204-.012.29.006.088.018.394.177.564.378l.001.002c.17.201.448.542.564.678.116.136.276.28.416.326.14.046.297-.025.414-.167.117-.141.433-.573.67-.874l.005-.006c.238-.301.467-.63.534-.752.067-.122.08-.267.018-.426-.062-.16-.363-.553-.66-.702zM12.017 0C5.386 0 0 5.387 0 12.017c0 2.11.549 4.09 1.51 5.816L.087 23.496a.496.496 0 00.587.587l5.663-1.423A11.926 11.926 0 0012.017 24C18.627 24 24 18.627 24 12.017 24 5.386 18.627 0 12.017 0zm0 22c-1.89 0-3.676-.5-5.236-1.39l-.375-.216-3.33.837.89-3.24-.24-.398A9.956 9.956 0 012 12.017C2 6.487 6.487 2 12.017 2 17.527 2 22 6.487 22 12.017c0 5.51-4.473 9.983-9.983 9.983z"/></svg>
+                            Chat Jane
+                        </a>
+
+                        <p class="text-m-400/60 text-[11px] mt-4 font-sans leading-relaxed">
+                            Klik untuk membuka WhatsApp dan kirim ucapan langsung
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Info Note -->
+                <div class="fade-up mt-10 text-center">
+                    <div class="inline-flex items-start gap-3 bg-green-50/80 border border-green-100 rounded-2xl px-6 py-4 max-w-lg mx-auto">
+                        <svg class="w-5 h-5 text-green-500 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        <div class="text-left">
+                            <p class="text-green-800 text-sm font-medium mb-1">Pesan otomatis sudah disiapkan</p>
+                            <p class="text-green-600 text-xs leading-relaxed">Saat Anda klik tombol di atas, WhatsApp akan terbuka dengan template ucapan dan konfirmasi kehadiran. Silakan lengkapi sesuai keinginan Anda.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== CLOSING ===== -->
+        <section class="py-20 md:py-28 px-6 relative overflow-hidden" style="background: linear-gradient(135deg, #FFF5F5, #FFE0E0, #FFF5F5);">
+            <!-- Decorative spider lily -->
+            <svg class="absolute top-0 right-0 w-40 md:w-56 opacity-10" viewBox="0 0 300 400" fill="none">
+                <g transform="translate(150,200) rotate(10)">
+                    <path d="M0,0 C-8,-30 -35,-70 -30,-110 C-25,-80 -10,-35 0,0" fill="#C41E3A"/>
+                    <path d="M0,0 C8,-30 35,-70 30,-110 C25,-80 10,-35 0,0" fill="#C41E3A"/>
+                    <path d="M0,0 C-20,-25 -55,-50 -75,-85 C-50,-60 -18,-25 0,0" fill="#DC143C"/>
+                    <path d="M0,0 C20,-25 55,-50 75,-85 C50,-60 18,-25 0,0" fill="#DC143C"/>
+                    <line x1="0" y1="0" x2="-14" y2="-96" stroke="#FF8A80" stroke-width="1.5"/>
+                    <line x1="0" y1="0" x2="14" y2="-96" stroke="#FF8A80" stroke-width="1.5"/>
+                    <line x1="0" y1="0" x2="0" y2="-105" stroke="#FF8A80" stroke-width="1.5"/>
+                    <circle cx="-14" cy="-98" r="3" fill="#FFB6C1"/>
+                    <circle cx="14" cy="-98" r="3" fill="#FFB6C1"/>
+                    <circle cx="0" cy="-107" r="3" fill="#FF8A80"/>
+                </g>
+                <path d="M150,200 C148,250 152,310 150,380" stroke="#4A0E1C" stroke-width="1.5" fill="none" opacity="0.5"/>
+            </svg>
+
+            <svg class="absolute bottom-0 left-0 w-40 md:w-56 opacity-10" viewBox="0 0 300 400" fill="none" style="transform: rotate(180deg);">
+                <g transform="translate(150,200) rotate(-5)">
+                    <path d="M0,0 C-8,-30 -35,-70 -30,-110 C-25,-80 -10,-35 0,0" fill="#8B1A2B"/>
+                    <path d="M0,0 C8,-30 35,-70 30,-110 C25,-80 10,-35 0,0" fill="#8B1A2B"/>
+                    <path d="M0,0 C-20,-25 -55,-50 -75,-85 C-50,-60 -18,-25 0,0" fill="#C41E3A"/>
+                    <path d="M0,0 C20,-25 55,-50 75,-85 C50,-60 18,-25 0,0" fill="#C41E3A"/>
+                    <line x1="0" y1="0" x2="-14" y2="-96" stroke="#FF8A80" stroke-width="1.5"/>
+                    <line x1="0" y1="0" x2="14" y2="-96" stroke="#FF8A80" stroke-width="1.5"/>
+                    <circle cx="-14" cy="-98" r="3" fill="#FFB6C1"/>
+                    <circle cx="14" cy="-98" r="3" fill="#FFB6C1"/>
+                </g>
+            </svg>
+
+            <div class="max-w-2xl mx-auto text-center relative z-10">
+                <div class="fade-up">
+                    <svg class="mx-auto w-20 h-20 mb-6 float-anim" viewBox="0 0 200 200" fill="none">
+                        <g transform="translate(100,110)">
+                            <path d="M0,0 C-6,-22 -28,-55 -24,-88 C-20,-62 -8,-28 0,0" fill="#C41E3A" opacity="0.8"/>
+                            <path d="M0,0 C6,-22 28,-55 24,-88 C20,-62 8,-28 0,0" fill="#C41E3A" opacity="0.8"/>
+                            <path d="M0,0 C-16,-20 -45,-40 -60,-68 C-40,-48 -14,-20 0,0" fill="#DC143C" opacity="0.6"/>
+                            <path d="M0,0 C16,-20 45,-40 60,-68 C40,-48 14,-20 0,0" fill="#DC143C" opacity="0.6"/>
+                            <line x1="0" y1="0" x2="-14" y2="-96" stroke="#FF8A80" stroke-width="1.2" opacity="0.7"/>
+                            <line x1="0" y1="0" x2="14" y2="-96" stroke="#FF8A80" stroke-width="1.2" opacity="0.7"/>
+                            <line x1="0" y1="0" x2="0" y2="-105" stroke="#FF8A80" stroke-width="1.2" opacity="0.7"/>
+                            <circle cx="-14" cy="-98" r="2.5" fill="#FFB6C1" opacity="0.9"/>
+                            <circle cx="14" cy="-98" r="2.5" fill="#FFB6C1" opacity="0.9"/>
+                            <circle cx="0" cy="-107" r="2.5" fill="#FF8A80" opacity="0.9"/>
+                        </g>
+                        <path d="M100,110 C98,135 101,165 100,195" stroke="#6B1422" stroke-width="1.5" fill="none" opacity="0.5"/>
+                    </svg>
+                </div>
+
+                <p class="fade-up text-m-500 tracking-[0.3em] uppercase text-xs font-sans mb-6">Terima Kasih</p>
+                <h2 class="fade-up font-serif text-3xl md:text-4xl text-m-800 mb-6">Merupakan suatu kehormatan<br>dan kebahagiaan bagi kami<br>apabila Bapak/Ibu/Saudara/i<br>berkenan hadir</h2>
+
+                <div class="fade-up ornament-line mx-auto mb-8"></div>
+
+                <p class="fade-up font-display text-xl md:text-2xl text-m-600 italic mb-2">Atas kehadiran dan doa restu</p>
+                <p class="fade-up font-display text-xl md:text-2xl text-m-600 italic mb-8">kami mengucapkan terima kasih</p>
+
+                <div class="fade-up">
+                    <p class="text-m-500 text-sm tracking-wider font-sans mb-4">Kami yang berbahagia</p>
+                    <h3 class="font-script text-4xl md:text-5xl text-m-800">Jhon & Jane</h3>
+                </div>
+
+                <div class="fade-up mt-12">
+                    <p class="text-m-400 text-xs tracking-wider font-sans">Wassalamu'alaikum Wr. Wb.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== FOOTER ===== -->
+        <footer class="py-6 px-6 text-center" style="background: #2D0A12;">
+            <p class="text-m-300/50 text-xs font-sans">Made with ❤️ for Jhon & Jane's Wedding</p>
+        </footer>
+
+    </main>
+
+    <!-- ==================== LIGHTBOX ==================== -->
+    <div id="lightbox" class="fixed inset-0 z-50 bg-black/90 hidden items-center justify-center p-4" onclick="closeLightbox()">
+        <button class="absolute top-4 right-4 text-white/80 hover:text-white z-10" onclick="closeLightbox()">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+        <img id="lightboxImg" src="" alt="" class="max-w-full max-h-[85vh] object-contain rounded-lg" onclick="event.stopPropagation()">
+    </div>
+
+    <!-- ==================== SCRIPTS ==================== -->
+    <script>
+        // ===== COVER OPEN =====
+        function openInvitation() {
+            const cover = document.getElementById('cover');
+            cover.classList.add('cover-exit');
+
+            setTimeout(() => {
+                cover.style.display = 'none';
+                document.getElementById('mainContent').classList.remove('hidden');
+                document.body.style.overflow = 'auto';
+
+                // Start music
+                const audio = document.getElementById('bgMusic');
+                audio.play().then(() => {
+                    showMusicToggle(true);
+                }).catch(() => {
+                    showMusicToggle(true);
+                });
+
+                // Init scroll animations
+                initScrollAnimations();
+                // Start countdown
+                startCountdown();
+            }, 800);
+        }
+
+        // ===== MUSIC =====
+        let isMusicPlaying = true;
+
+        function showMusicToggle(show) {
+            const btn = document.getElementById('musicToggle');
+            if (show) {
+                btn.style.opacity = '1';
+                btn.style.pointerEvents = 'auto';
+            }
+        }
+
+        function toggleMusic() {
+            const audio = document.getElementById('bgMusic');
+            const musicIcon = document.getElementById('musicIcon');
+            const muteIcon = document.getElementById('muteIcon');
+
+            if (isMusicPlaying) {
+                audio.pause();
+                musicIcon.classList.add('hidden');
+                muteIcon.classList.remove('hidden');
+            } else {
+                audio.play();
+                musicIcon.classList.remove('hidden');
+                muteIcon.classList.add('hidden');
+            }
+            isMusicPlaying = !isMusicPlaying;
+        }
+
+        // ===== SCROLL ANIMATIONS =====
+        function initScrollAnimations() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry, index) => {
+                    if (entry.isIntersecting) {
+                        setTimeout(() => {
+                            entry.target.classList.add('visible');
+                        }, index * 80);
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+            document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+        }
+
+        // ===== COUNTDOWN =====
+        function startCountdown() {
+            const weddingDate = new Date('2025-12-12T08:00:00+07:00').getTime();
+
+            function update() {
+                const now = new Date().getTime();
+                const diff = weddingDate - now;
+
+                if (diff <= 0) {
+                    document.getElementById('countDays').textContent = '00';
+                    document.getElementById('countHours').textContent = '00';
+                    document.getElementById('countMinutes').textContent = '00';
+                    document.getElementById('countSeconds').textContent = '00';
+                    return;
+                }
+
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+                document.getElementById('countDays').textContent = String(days).padStart(2, '0');
+                document.getElementById('countHours').textContent = String(hours).padStart(2, '0');
+                document.getElementById('countMinutes').textContent = String(minutes).padStart(2, '0');
+                document.getElementById('countSeconds').textContent = String(seconds).padStart(2, '0');
+            }
+
+            update();
+            setInterval(update, 1000);
+        }
+
+        // ===== LIGHTBOX =====
+        function openLightbox(el) {
+            const img = el.querySelector('img');
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightboxImg');
+            lightboxImg.src = img.src;
+            lightbox.classList.remove('hidden');
+            lightbox.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            const lightbox = document.getElementById('lightbox');
+            lightbox.classList.add('hidden');
+            lightbox.classList.remove('flex');
+            document.body.style.overflow = 'auto';
+        }
+
+        // ===== KEYBOARD =====
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeLightbox();
+        });
+    </script>
+
+</body>
+</html>
